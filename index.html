@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO checks before you launch or migrate a site</title>
+<meta name="description" content="Plain checklists for a site launch or migration: crawling and indexing, redirects and canonicals, on-page basics, structured data and Search Console follow-up.">
+<link rel="canonical" href="https://vikashkrpal.github.io/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SEO checks before you launch or migrate a site">
+<meta property="og:description" content="Plain checklists for a site launch or migration: crawling and indexing, redirects and canonicals, on-page basics, structured data and Search Console follow-up.">
+<meta property="og:url" content="https://vikashkrpal.github.io/">
+<meta property="og:site_name" content="SEO launch and migration checks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Vikash Kumar Pal">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<article>
+<h1>SEO checks before you launch or migrate a site</h1>
+<p class="byline">By <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a>, SEO consultant in New Delhi</p>
+
+<p>Most traffic losses after a launch come from a short list of mistakes: a staging block left in place, old URLs that go nowhere, or canonical tags that point at the wrong host. None of them are hard to catch if someone looks before the switch. This page is the list I keep for that moment. Print it, copy it into your ticket tracker, or tick it off in a meeting with your developer.</p>
+
+<p>Each item is one check. If you can answer yes, move on. If you can't, that is your next task before launch day.</p>
+
+<div class="note">Work through the first three lists on the staging or new site before launch. The last list is for the first weeks after it goes live.</div>
+
+<h2>1. Crawling and indexing</h2>
+<ul class="checks">
+  <li>The staging site is protected by a login, so search engines can't reach it at all.</li>
+  <li>You have a written list of every noindex tag and robots.txt rule used during development, so each one can be removed on launch day.</li>
+  <li>The live robots.txt blocks only what you truly want kept out of crawling, such as cart, account and internal search pages.</li>
+  <li>No page you want in search results is blocked in robots.txt, because a blocked page can still appear in results with no snippet, and Google can't see a noindex tag on a page it isn't allowed to crawl.</li>
+  <li>Pages you want kept out of results use a noindex robots meta tag or header, not a robots.txt rule.</li>
+  <li>Your important pages return a 200 status code and show their main content in the HTML Google renders, not only after a click or a scroll.</li>
+  <li>The mobile version of each page carries the same main content, headings and structured data as the desktop version.</li>
+  <li>The new XML sitemap lists only live, canonical URLs that return 200, with no redirects and no noindex pages in it.</li>
+  <li>The sitemap location is listed in robots.txt and ready to submit in Search Console.</li>
+  <li>Removed pages with no replacement return a real 404 or 410 status, not a 200 page that says "not found".</li>
+</ul>
+
+<h2>2. Redirects and canonicals</h2>
+<ul class="checks">
+  <li>You have exported every old URL that matters from the old sitemap, your analytics and the Search Console Links report.</li>
+  <li>Every old URL is mapped to the closest matching new URL in a spreadsheet that both you and the developer can see.</li>
+  <li>Each redirect is a permanent server-side redirect (301 or 308), not a JavaScript or meta refresh redirect.</li>
+  <li>Each old URL redirects in one hop to its final address, with no chains through two or three steps.</li>
+  <li>Old URLs are not sent in bulk to the homepage, because Google may treat that as a soft 404.</li>
+  <li>Old image and PDF URLs are redirected too, if they get search traffic or links.</li>
+  <li>Every indexable page has a self-referencing canonical tag with an absolute URL on the new host and protocol.</li>
+  <li>No canonical tag still points at the staging domain or the old domain.</li>
+  <li>Paginated pages such as page 2 and page 3 of a category point their canonical at themselves, not at page 1.</li>
+  <li>If the site has language or country versions, every hreflang tag uses the new URLs and each version links back to the others.</li>
+  <li>Internal links, menus and footers point straight at the new URLs instead of relying on redirects.</li>
+  <li>The redirects will stay in place for at least a year, and longer if old links keep sending visitors.</li>
+</ul>
+<p>If you are taking over a site that is already live rather than launching a new one, start with <a href="https://vikashkumarpal.com/seo-insights/seo-audit-checklist/">a step-by-step SEO audit you can run on an existing site</a> before you plan any redirects. When the move involves a large catalogue, a JavaScript framework or a change of domain, it can pay to bring in <a href="https://vikashkumarpal.com/services/technical-seo-services/">advanced technical SEO consulting before the migration date is fixed</a>, while the URL map can still change.</p>
+
+<h2>3. On-page</h2>
+<ul class="checks">
+  <li>Every indexable page has its own title that names the page's main topic in plain words.</li>
+  <li>Titles and meta descriptions that ranked well on the old site were carried over or rewritten on purpose, not dropped by a new template.</li>
+  <li>Each page has one clear main heading, and the heading order follows the content.</li>
+  <li>Body copy from the old pages moved across in full, and nothing important now sits inside an image or a closed tab that never loads.</li>
+  <li>New URL slugs are short, readable and in lowercase, and you only changed slugs where there was a good reason.</li>
+  <li>Images have descriptive file names and alt text that says what the image shows.</li>
+  <li>Main templates load quickly on a mid-range phone, and you have checked Core Web Vitals on the key page types.</li>
+  <li>The site works over HTTPS on every page, with no mixed content warnings.</li>
+  <li>Every page you care about can be reached through normal HTML links from at least one other page.</li>
+</ul>
+<p>For the page-level details behind this list, from titles to headings and links, see these <a href="https://vikashkumarpal.com/seo-insights/understanding-on-page-seo-tips-and-best-practices/">on-page SEO best practices that still matter</a>.</p>
+
+<h2>4. Structured data</h2>
+<ul class="checks">
+  <li>Every structured data type the old site used, such as Organization, Product, Article or BreadcrumbList, is still present on the new templates.</li>
+  <li>The markup uses JSON-LD where possible, because it is the format Google recommends.</li>
+  <li>Values in the markup, such as price, availability and author, match what a visitor sees on the page.</li>
+  <li>URLs inside the markup use the new domain and paths.</li>
+  <li>Each main template passes Google's Rich Results Test with no errors.</li>
+  <li>Markup is added only for content that is actually on the page, not for reviews or offers that visitors can't see.</li>
+</ul>
+
+<h2>5. After launch in Search Console</h2>
+<ul class="checks">
+  <li>The new site, and every old host variant, is verified in Search Console before the switch.</li>
+  <li>The new sitemap has been submitted, and you check the Sitemaps report a few days later.</li>
+  <li>If the domain changed, the Change of Address tool has been used from the old property; it isn't needed for an HTTP to HTTPS move or for path changes on the same domain.</li>
+  <li>You have run URL Inspection on the homepage and a handful of key pages to confirm Google can fetch and render them.</li>
+  <li>You spot-check a sample of old URLs each week to confirm they still redirect to the right page.</li>
+  <li>You watch the Page indexing report for sudden rises in "Not found (404)", "Blocked by robots.txt" or "Excluded by 'noindex' tag".</li>
+  <li>You compare clicks and impressions for your main pages against the weeks before launch, page by page, not only as a site total.</li>
+  <li>The server can handle the extra crawling a move brings, and you watch the Crawl stats report for errors.</li>
+  <li>Sites that link to you often have been asked to update their links to the new URLs.</li>
+  <li>Everyone involved expects some ranking movement for a few weeks or more while Google recrawls the site, and knows which numbers would mean something has gone wrong.</li>
+</ul>
+
+<h2>One last check</h2>
+<p>Before you call the launch finished, open the live site in a private window, view the source of three pages and read the robots meta tag, the canonical tag and the title on each. It takes five minutes, and it catches the mistake that most often slips through: a template still carrying a development setting into production.</p>
+</article>
+</main>
+<footer>
+  <p>Written by Vikash Kumar Pal, SEO consultant in New Delhi and co-founder and CEO of improveFX. Checks are based on Google Search Central documentation; when Google updates its guidance, follow the newer version.</p>
+</footer>
+</body>
+</html>

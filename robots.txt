@@ -1,0 +1,5 @@
+# Placeholder base URL: update the Sitemap line once the final GitLab Pages address is confirmed.
+User-agent: *
+Allow: /
+
+Sitemap: https://vikashkrpal.github.io/sitemap.xml
