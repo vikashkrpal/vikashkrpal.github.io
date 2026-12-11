@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Placeholder base URL: update <loc> once the final GitLab Pages address is confirmed. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vikashkrpal.github.io/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://vikashkrpal.github.io/seo-glossary/</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
