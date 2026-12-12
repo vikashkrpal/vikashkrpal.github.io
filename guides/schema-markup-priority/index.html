@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which schema markup to add first on a small business website</title>
+<meta name="description" content="A practical order for adding schema to a small business site: Organization, LocalBusiness, Product, Article and BreadcrumbList, and how to test it.">
+<link rel="canonical" href="https://vikashkrpal.github.io/guides/schema-markup-priority/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which schema markup to add first on a small business website">
+<meta property="og:description" content="A practical order for adding schema to a small business site: Organization, LocalBusiness, Product, Article and BreadcrumbList, and how to test it.">
+<meta property="og:image" content="https://vikashkrpal.github.io/guides/schema-markup-priority/schema-markup-priority.png">
+<meta property="og:url" content="https://vikashkrpal.github.io/guides/schema-markup-priority/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vikash Kumar Pal">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Which schema markup to add first on a small business website", "description": "A practical order for adding schema to a small business site: Organization, LocalBusiness, Product, Article and BreadcrumbList, and how to test it.", "image": "https://vikashkrpal.github.io/guides/schema-markup-priority/schema-markup-priority.png", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://vikashkrpal.github.io/guides/schema-markup-priority/", "author": {"@type": "Person", "name": "Vikash Kumar Pal", "url": "https://vikashkumarpal.com/"}}</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid var(--line)}header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none}header.site nav a{margin-left:16px;color:var(--muted);text-decoration:none}header.site nav a:hover{color:var(--ink)}.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author p{margin:0 0 6px}.meta{color:var(--muted);font-size:.95rem}ul.guides{list-style:none;padding:0}ul.guides li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}ul.guides a{font-weight:600}</style>
+</head>
+<body>
+<main>
+<header class="site"><a class="brand" href="/">SEO Checklist and Notes</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></header>
+<h1>Which schema markup to add first on a small business website</h1>
+<p class="lede">A practical order for adding schema to a small business site: Organization, LocalBusiness, Product, Article and BreadcrumbList, and how to test it.</p>
+<p class="meta">By Vikash Kumar Pal · 2026-12-12</p>
+<p>Schema markup lists are long. Schema.org has hundreds of types, and plugins offer to add dozens of them with one click. A small business site does not need most of them.</p>
+
+<p>What it needs is a few types, added in a sensible order, that describe things actually on the page. Here is the order I would use.</p>
+
+<p><img src="schema-markup-priority.png" width="1400" alt="Table with three columns: schema type, the page it belongs on, and when to add it. Rows cover Organization, LocalBusiness, Product, Article, BreadcrumbList and FAQPage, with the when-to-add column highlighted and FAQPage marked as low priority for most sites." style="max-width:100%;height:auto"></p>
+
+<h2>1. Organization</h2>
+
+<p>Start with Organization on the home page. It tells search engines the basic facts about the business:</p>
+
+<ul><li>The official name, and any other name people use</li><li>The logo and the main website address</li><li>Contact details</li><li>Links to official profiles in <strong>sameAs</strong></li></ul>
+
+<p>This is the base that other markup can point to. Keep one Organization description and reuse its identifier rather than writing a slightly different version on every page.</p>
+
+<h2>2. LocalBusiness, if you serve customers locally</h2>
+
+<p>If customers visit you, or you serve a defined area, use LocalBusiness or a more specific subtype such as Dentist or Plumber. Put it on the home page or the contact page, and on each location page if you have more than one branch.</p>
+
+<p>Include the address, phone number, opening hours and geo coordinates. These must match the address shown on the page and in your business profiles. A different phone number in markup and on the page is a common mistake.</p>
+
+<h2>3. Product, if you sell online</h2>
+
+<p>For a store, Product markup on product pages comes next. Include name, image, description, and an Offer with price, currency and availability.</p>
+
+<p>Most store platforms add this automatically. Your job is to check it rather than write it. Look for prices that do not update when a sale ends, and for out of stock items still marked as in stock.</p>
+
+<h2>4. Article for blog posts and guides</h2>
+
+<p>Add Article or BlogPosting to posts. Give the headline, the published and modified dates, the image and the author. Link the author to a real person with a profile page on the site, not just a name string.</p>
+
+<p>Update the modified date only when the content really changes.</p>
+
+<h2>5. BreadcrumbList</h2>
+
+<p>BreadcrumbList describes where a page sits in the site structure. It is simple to add, works on almost every page below the home page, and helps search engines show a clean path instead of a raw URL.</p>
+
+<p>Make sure the markup matches the breadcrumb trail the visitor can see.</p>
+
+<h2>What about FAQ markup?</h2>
+
+<p>FAQ markup used to be the first thing many sites added, because it produced extra lines in search results. In August 2023 Google limited FAQ rich results to well-known, authoritative government and health websites, as its <a href="https://developers.google.com/search/blog/2023/08/howto-faq-changes">announcement on the Search Central blog</a> explains.</p>
+
+<p>For most small business sites, FAQ markup will not produce that display any more. It is not harmful, but it should not come before the five types above.</p>
+
+<h2>Check every type with the Rich Results Test</h2>
+
+<p>After adding markup, test the page in Google's Rich Results Test. Paste the live URL, not just the code, so you see what Google sees after scripts run. Check:</p>
+
+<ul><li>Which items were detected, and whether any are duplicated</li><li>Errors, which must be fixed, and warnings, which are worth reviewing</li><li>That the values shown match the page</li></ul>
+
+<p>The Schema Markup Validator on schema.org is useful too, because it checks types that Google does not use for rich results.</p>
+
+<h2>Keep markup matching the page</h2>
+
+<p>The most important rule is the plainest one. Markup should describe what a visitor can see. If the page says one price and the markup says another, or the markup lists reviews that are not shown, the markup is wrong.</p>
+
+<p>Set a reminder to retest key pages after any template change, plugin update or price change.</p>
+
+<p>If you would like a plan for which types your site needs and in what order, this page describes my <a href="https://vikashkumarpal.com/services/schema-markup-services/">schema markup planning and implementation</a> work.</p>
+<div class="author"><img src="/vikash.jpg" alt="Vikash Kumar Pal" width="64" height="64"><div><p><strong>Written by <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a></strong></p><p class="meta">SEO consultant and strategist in New Delhi, India, and co-founder and CEO of improveFX. Working in SEO since 2019. <a href="/about/">More about the author</a></p></div></div>
+<footer><p>SEO Checklist and Notes by Vikash Kumar Pal · <a href="/guides/">All guides</a> · <a href="/about/">About</a> · Free to use, no sign-up, no tracking.</p></footer>
+</main>
+</body>
+</html>
