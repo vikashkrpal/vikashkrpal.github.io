@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crawl, render, index, rank: how Google Search works, and what breaks at each step, for web developers</title>
+<meta name="description" content="The four stages a page goes through in Google Search, explained for developers, with the common code and configuration mistakes that stop a page at each stage and how to check.">
+<link rel="canonical" href="https://vikashkrpal.github.io/guides/crawl-render-index-rank/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Crawl, render, index, rank: how Google Search works, and what breaks at each step, for web developers">
+<meta property="og:description" content="The four stages a page goes through in Google Search, explained for developers, with the common code and configuration mistakes that stop a page at each stage and how to check.">
+<meta property="og:image" content="https://vikashkrpal.github.io/guides/crawl-render-index-rank/crawl-render-index-rank.png">
+<meta property="og:url" content="https://vikashkrpal.github.io/guides/crawl-render-index-rank/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vikash Kumar Pal">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Crawl, render, index, rank: how Google Search works, and what breaks at each step, for web developers", "description": "The four stages a page goes through in Google Search, explained for developers, with the common code and configuration mistakes that stop a page at each stage and how to check.", "image": "https://vikashkrpal.github.io/guides/crawl-render-index-rank/crawl-render-index-rank.png", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://vikashkrpal.github.io/guides/crawl-render-index-rank/", "author": {"@type": "Person", "name": "Vikash Kumar Pal", "url": "https://vikashkumarpal.com/"}}</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid var(--line)}header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none}header.site nav a{margin-left:16px;color:var(--muted);text-decoration:none}header.site nav a:hover{color:var(--ink)}.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author p{margin:0 0 6px}.meta{color:var(--muted);font-size:.95rem}ul.guides{list-style:none;padding:0}ul.guides li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}ul.guides a{font-weight:600}</style>
+</head>
+<body>
+<main>
+<header class="site"><a class="brand" href="/">SEO Checklist and Notes</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></header>
+<h1>Crawl, render, index, rank: how Google Search works, and what breaks at each step, for web developers</h1>
+<p class="lede">The four stages a page goes through in Google Search, explained for developers, with the common code and configuration mistakes that stop a page at each stage and how to check.</p>
+<p class="meta">By Vikash Kumar Pal · 2026-12-14</p>
+<p>Developers often meet SEO as a list of rules handed over late in a project: add this tag, change that URL, fix the headings. The rules make more sense once you see the pipeline they protect.</p>
+
+<p>Google Search processes a page in four stages. A page has to pass each one to appear in results, and a bug in your code can stop it at any of them.</p>
+
+<p><img src="crawl-render-index-rank.png" width="1400" alt="Four-row table for web developers covering crawl, render, index and rank, with columns for what Google does, what commonly breaks in code or configuration, and the tool to check it." style="max-width:100%;height:auto"></p>
+
+<h2>1. Crawl</h2>
+
+<p>Google discovers URLs from links and sitemaps, then fetches them. Before fetching, it reads your robots.txt to see whether the URL is allowed.</p>
+
+<p><strong>What breaks:</strong> - A robots.txt rule that blocks more than intended, often a short prefix such as <code>Disallow: /p</code> that also blocks /pricing and /products. - Links that are not links. A <code>div</code> with a click handler, or a button that changes the route, gives Google no URL to follow. Use <code>a</code> elements with a real <code>href</code>. - Servers that time out or return 5xx errors under load. Google crawls more slowly when a server struggles. - Staging robots.txt or basic auth shipped to production.</p>
+
+<p><strong>How to check:</strong> the URL Inspection tool in Search Console shows whether a URL is allowed and when it was last crawled. The robots.txt report shows the version Google has.</p>
+
+<h2>2. Render</h2>
+
+<p>Google runs the page's JavaScript in a recent version of Chrome to see the final content. Pages that build their content in the browser depend on this step.</p>
+
+<p><strong>What breaks:</strong> - JavaScript or API files blocked in robots.txt, so the renderer cannot load what the page needs. - Content that only appears after a click, a scroll or a user event. The renderer does not interact with the page. - Client-side routing that returns the same empty shell, with a 200 status, for every URL, including URLs that should be 404. - Errors that stop the script before content is added.</p>
+
+<p><strong>How to check:</strong> use URL Inspection, run a live test, and look at the rendered HTML and the screenshot. If the text is not in the rendered HTML, Google cannot use it.</p>
+
+<h2>3. Index</h2>
+
+<p>Google decides whether to store the page and which URL represents it. It groups duplicate pages and picks a canonical.</p>
+
+<p><strong>What breaks:</strong> - A <code>noindex</code> meta tag or <code>X-Robots-Tag</code> header left over from staging. - A canonical tag that points to the wrong URL, such as the home page on every page, or a URL with a trailing slash difference that redirects. - Many URLs with the same content: parameters, uppercase and lowercase paths, http and https versions. - Thin or repeated pages that Google crawls and then chooses not to index.</p>
+
+<p><strong>How to check:</strong> the Page indexing report lists pages left out and the reason. URL Inspection shows the canonical you declared and the one Google chose.</p>
+
+<h2>4. Rank</h2>
+
+<p>For each search, Google picks the most relevant and useful indexed pages and orders them. This is where content, links and page experience matter.</p>
+
+<p><strong>What breaks, from the code side:</strong> - Titles and headings generated from a template that are the same on many pages. - Important text inside images or canvas, with no text alternative. - Very slow pages on phones. Core Web Vitals are measured from real users in the field data. - Structured data that does not match what the page shows.</p>
+
+<p><strong>How to check:</strong> the Performance report in Search Console shows which searches a page appears for and where. Core Web Vitals has its own report, based on real user data.</p>
+
+<h2>Put checks where the bugs start</h2>
+
+<p>Most of these problems are cheap to catch before release and expensive to find after. A few checks in CI go a long way: test robots.txt rules against a list of URLs that must stay crawlable, fail the build if a production page has <code>noindex</code>, and check that every route returns a real status code. A made-up example: a team that adds one test for <code>noindex</code> on production templates never ships a staging tag again.</p>
+
+<p>Google's own overview, <a href="https://developers.google.com/search/docs/fundamentals/how-search-works">In-depth guide to how Google Search works</a>, covers the same stages in more detail and is worth bookmarking.</p>
+
+<p>For the business side of the same picture, I wrote a plain guide on <a href="https://vikashkumarpal.com/seo-insights/what-is-seo-and-how-does-it-work/">what SEO is and how it works</a>, which is a good link to share with non-developers on the team.</p>
+<div class="author"><img src="/vikash.jpg" alt="Vikash Kumar Pal" width="64" height="64"><div><p><strong>Written by <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a></strong></p><p class="meta">SEO consultant and strategist in New Delhi, India, and co-founder and CEO of improveFX. Working in SEO since 2019. <a href="/about/">More about the author</a></p></div></div>
+<footer><p>SEO Checklist and Notes by Vikash Kumar Pal · <a href="/guides/">All guides</a> · <a href="/about/">About</a> · Free to use, no sign-up, no tracking.</p></footer>
+</main>
+</body>
+</html>
