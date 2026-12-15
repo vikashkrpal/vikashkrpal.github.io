@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON-LD for a law firm website: a LegalService example, field by field, and what to leave out</title>
+<meta name="description" content="A working LegalService JSON-LD block for a law firm site, what each field does, where it should live in the templates, and the claims that do not belong in markup.">
+<link rel="canonical" href="https://vikashkrpal.github.io/guides/law-firm-legalservice-jsonld/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JSON-LD for a law firm website: a LegalService example, field by field, and what to leave out">
+<meta property="og:description" content="A working LegalService JSON-LD block for a law firm site, what each field does, where it should live in the templates, and the claims that do not belong in markup.">
+<meta property="og:image" content="https://vikashkrpal.github.io/guides/law-firm-legalservice-jsonld/law-firm-jsonld-fields.png">
+<meta property="og:url" content="https://vikashkrpal.github.io/guides/law-firm-legalservice-jsonld/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vikash Kumar Pal">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JSON-LD for a law firm website: a LegalService example, field by field, and what to leave out", "description": "A working LegalService JSON-LD block for a law firm site, what each field does, where it should live in the templates, and the claims that do not belong in markup.", "image": "https://vikashkrpal.github.io/guides/law-firm-legalservice-jsonld/law-firm-jsonld-fields.png", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://vikashkrpal.github.io/guides/law-firm-legalservice-jsonld/", "author": {"@type": "Person", "name": "Vikash Kumar Pal", "url": "https://vikashkumarpal.com/"}}</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid var(--line)}header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none}header.site nav a{margin-left:16px;color:var(--muted);text-decoration:none}header.site nav a:hover{color:var(--ink)}.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author p{margin:0 0 6px}.meta{color:var(--muted);font-size:.95rem}ul.guides{list-style:none;padding:0}ul.guides li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}ul.guides a{font-weight:600}</style>
+</head>
+<body>
+<main>
+<header class="site"><a class="brand" href="/">SEO Checklist and Notes</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></header>
+<h1>JSON-LD for a law firm website: a LegalService example, field by field, and what to leave out</h1>
+<p class="lede">A working LegalService JSON-LD block for a law firm site, what each field does, where it should live in the templates, and the claims that do not belong in markup.</p>
+<p class="meta">By Vikash Kumar Pal · 2026-12-15</p>
+<p>Developers building a law firm website are often asked to "add schema". The request usually arrives without a spec. This is a practical one: a LegalService block for the firm, what each field means, where it goes, and what not to put in it.</p>
+
+<p>One expectation to set first. Google does not show a special rich result for law firms. Structured data helps Google understand the business and connect it to its Business Profile and other listings. It does not move a page up the rankings by itself.</p>
+
+<p><img src="law-firm-jsonld-fields.png" width="1400" alt="Table of fields in a law firm&#x27;s LegalService JSON-LD block, with what each field is for and a common mistake: name, url, address, telephone, openingHours, areaServed, sameAs and aggregateRating." style="max-width:100%;height:auto"></p>
+
+<h2>The block</h2>
+
+<p>Schema.org has a LegalService type for firms that provide legal services. Here is a made-up firm:</p>
+
+<p>``<code>html &lt;script type="application/ld+json"&gt; {   "@context": "https://schema.org",   "@type": "LegalService",   "@id": "https://www.example-law.com/#firm",   "name": "Example &amp; Partners Advocates",   "url": "https://www.example-law.com/",   "telephone": "+91-11-5550-0100",   "address": {     "@type": "PostalAddress",     "streetAddress": "12 Example Road",     "addressLocality": "New Delhi",     "postalCode": "110001",     "addressCountry": "IN"   },   "openingHoursSpecification": [{     "@type": "OpeningHoursSpecification",     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],     "opens": "09:30",     "closes": "18:00"   }],   "areaServed": "Delhi",   "sameAs": [     "https://www.linkedin.com/company/example-law"   ] } &lt;/script&gt; </code>``</p>
+
+<h2>Field by field</h2>
+
+<ul><li><strong>@id:</strong> a stable identifier for the firm. Use the same value everywhere the firm is referenced, so other blocks can point to it.</li><li><strong>name:</strong> exactly the name on the firm's signage and Business Profile. No added keywords.</li><li><strong>url and telephone:</strong> the main website and the main number, written the same way as on the contact page.</li><li><strong>address:</strong> the real office address. If the firm has several offices, give each office page its own block with its own address.</li><li><strong>openingHoursSpecification:</strong> the hours shown on the site. Update both when they change.</li><li><strong>areaServed:</strong> where the firm takes clients. Keep it honest; it is not a list of every city you would like to rank in.</li><li><strong>sameAs:</strong> official profiles the firm controls, such as LinkedIn. Not directory listings.</li></ul>
+
+<h2>Where it goes</h2>
+
+<p>Put the firm block on the home page and the contact page. On each office page, use a block for that office. Practice area pages do not need a copy of the whole firm block; they can reference the firm by its @id if you add page-level markup.</p>
+
+<h2>What to leave out</h2>
+
+<ul><li><strong>Ratings and reviews about the firm itself.</strong> Google's review snippet guidelines do not allow self-serving reviews for a business shown on its own site, so aggregateRating here is likely to be ignored.</li><li><strong>Claims not on the page.</strong> Markup must match visible content. If the page does not list awards or results, the markup should not either.</li><li><strong>Outcomes.</strong> Legal advertising rules in many places restrict claims about results. Keep them out of markup as well as copy.</li></ul>
+
+<h2>Test it</h2>
+
+<p>Paste the page into the <a href="https://search.google.com/test/rich-results">Rich Results Test</a> or the Schema Markup Validator to catch syntax errors, then check the visible page shows the same name, address, phone and hours.</p>
+
+<p>For the content side of the same sites, such as which pages a firm needs and what markup suits each, see this guide on <a href="https://vikashkumarpal.com/seo-insights/schema-markup-for-law-firms/">schema markup choices for law firm websites</a>.</p>
+<div class="author"><img src="/vikash.jpg" alt="Vikash Kumar Pal" width="64" height="64"><div><p><strong>Written by <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a></strong></p><p class="meta">SEO consultant and strategist in New Delhi, India, and co-founder and CEO of improveFX. Working in SEO since 2019. <a href="/about/">More about the author</a></p></div></div>
+<footer><p>SEO Checklist and Notes by Vikash Kumar Pal · <a href="/guides/">All guides</a> · <a href="/about/">About</a> · Free to use, no sign-up, no tracking.</p></footer>
+</main>
+</body>
+</html>
