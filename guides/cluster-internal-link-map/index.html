@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A spreadsheet link map for one topic cluster</title>
+<meta name="description" content="How to check the internal links inside a topic cluster with a simple spreadsheet: which page links to which, what is missing, and the three link patterns every cluster needs.">
+<link rel="canonical" href="https://vikashkrpal.github.io/guides/cluster-internal-link-map/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A spreadsheet link map for one topic cluster">
+<meta property="og:description" content="How to check the internal links inside a topic cluster with a simple spreadsheet: which page links to which, what is missing, and the three link patterns every cluster needs.">
+<meta property="og:image" content="https://vikashkrpal.github.io/guides/cluster-internal-link-map/cluster-link-map.png">
+<meta property="og:url" content="https://vikashkrpal.github.io/guides/cluster-internal-link-map/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vikash Kumar Pal">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A spreadsheet link map for one topic cluster", "description": "How to check the internal links inside a topic cluster with a simple spreadsheet: which page links to which, what is missing, and the three link patterns every cluster needs.", "image": "https://vikashkrpal.github.io/guides/cluster-internal-link-map/cluster-link-map.png", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://vikashkrpal.github.io/guides/cluster-internal-link-map/", "author": {"@type": "Person", "name": "Vikash Kumar Pal", "url": "https://vikashkumarpal.com/"}}</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid var(--line)}header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none}header.site nav a{margin-left:16px;color:var(--muted);text-decoration:none}header.site nav a:hover{color:var(--ink)}.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author p{margin:0 0 6px}.meta{color:var(--muted);font-size:.95rem}ul.guides{list-style:none;padding:0}ul.guides li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}ul.guides a{font-weight:600}</style>
+</head>
+<body>
+<main>
+<header class="site"><a class="brand" href="/">SEO Checklist and Notes</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></header>
+<h1>A spreadsheet link map for one topic cluster</h1>
+<p class="lede">How to check the internal links inside a topic cluster with a simple spreadsheet: which page links to which, what is missing, and the three link patterns every cluster needs.</p>
+<p class="meta">By Vikash Kumar Pal · 2026-12-19</p>
+<p>A topic cluster is a set of pages on one subject: a main pillar page and several supporting pages that each go deeper on one part. The writing gets most of the attention. The links between the pages decide whether search engines and readers can tell the pages belong together.</p>
+
+<p>Clusters often look fine on a planning board and turn out to be half linked on the live site. The supporting pages were published over months, by different writers, and nobody went back to connect them. A spreadsheet is the quickest way to see what is actually there.</p>
+
+<p><img src="cluster-link-map.png" width="1400" alt="Table showing the internal links a topic cluster needs, from pillar to each supporting page, back to the pillar, between related supporting pages, and from other parts of the site." style="max-width:100%;height:auto"></p>
+
+<h2>Build the map</h2>
+
+<p>Make a sheet with one row for every page in the cluster and one column for every page in the cluster. Pillar first, then the supporting pages in any order.</p>
+
+<p>For each row, open that page and look at the body text, not the menu or footer. If it links to the page named in a column, put a 1 in that cell. Leave it blank if not.</p>
+
+<p>That is the whole method. Do it in a private window so you see the page as a visitor does, without editor tools or logged in links. For a cluster of eight pages it takes about twenty minutes.</p>
+
+<h2>What the map should show</h2>
+
+<p>Every cluster needs four kinds of link.</p>
+
+<p>| Link | From | To | Why | |---|---|---|---| | Down | Pillar | Every supporting page | Shows the full scope of the topic | | Up | Every supporting page | Pillar | Tells readers and crawlers where the overview is | | Across | Supporting page | Related supporting pages | Joins steps that readers take in order | | In | Other site pages | Pillar | Brings authority from outside the cluster |</p>
+
+<p>In the sheet, the pillar's row should be almost all 1s. The pillar's column should be all 1s. Across links will be patchy, and that is fine: only link two supporting pages when a reader of one would genuinely want the other next.</p>
+
+<h2>Common gaps</h2>
+
+<p>The pillar's column is the one most often broken. Writers link out to sources and to the next article, but forget to link back to the overview. Add a sentence near the start or end of each supporting page that points to the pillar in plain words.</p>
+
+<p>The second gap is new supporting pages that the pillar never learned about. Each time a new page goes live, the pillar needs one line and a link to it. Put that step in your publishing checklist.</p>
+
+<p>The third is orphan pages: a supporting page with a blank row and a blank column. It exists, but nothing connects it to the cluster. Either link it properly or ask whether it belongs in the cluster at all.</p>
+
+<h2>Use descriptive anchors</h2>
+
+<p>Within the cluster, the anchor text is part of the signal. "Click here" tells nobody what the next page is about. A phrase that names the subtopic, such as "how to choose running shoes for flat feet", tells both readers and search engines. Vary the wording a little between pages rather than repeating the same phrase everywhere.</p>
+
+<h2>Recheck every quarter</h2>
+
+<p>Clusters drift. Pages are rewritten, links are removed by accident, new pages are added. Keep the sheet and refill it every three months. If you track it in a shared spreadsheet, the gaps are obvious at a glance.</p>
+
+<p>I go through how to choose the pillar and the supporting pages in the first place in <a href="https://vikashkumarpal.com/seo-insights/seo-topic-clusters/">how I plan topic clusters around a pillar page</a>. The link map is the part that keeps a finished cluster working.</p>
+<div class="author"><img src="/vikash.jpg" alt="Vikash Kumar Pal" width="64" height="64"><div><p><strong>Written by <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a></strong></p><p class="meta">SEO consultant and strategist in New Delhi, India, and co-founder and CEO of improveFX. Working in SEO since 2019. <a href="/about/">More about the author</a></p></div></div>
+<footer><p>SEO Checklist and Notes by Vikash Kumar Pal · <a href="/guides/">All guides</a> · <a href="/about/">About</a> · Free to use, no sign-up, no tracking.</p></footer>
+</main>
+</body>
+</html>
