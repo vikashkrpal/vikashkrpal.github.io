@@ -68,7 +68,33 @@ header.site{display:flex;justify-content:space-between;align-items:center;gap:16
 
 <p>Schema.org has a LegalService type for firms that provide legal services. Here is a made-up firm:</p>
 
-<p>``<code>html &lt;script type="application/ld+json"&gt; {   "@context": "https://schema.org",   "@type": "LegalService",   "@id": "https://www.example-law.com/#firm",   "name": "Example &amp; Partners Advocates",   "url": "https://www.example-law.com/",   "telephone": "+91-11-5550-0100",   "address": {     "@type": "PostalAddress",     "streetAddress": "12 Example Road",     "addressLocality": "New Delhi",     "postalCode": "110001",     "addressCountry": "IN"   },   "openingHoursSpecification": [{     "@type": "OpeningHoursSpecification",     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],     "opens": "09:30",     "closes": "18:00"   }],   "areaServed": "Delhi",   "sameAs": [     "https://www.linkedin.com/company/example-law"   ] } &lt;/script&gt; </code>``</p>
+<pre style="white-space:pre">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://www.example-law.com/#firm",
+  "name": "Example &amp; Partners Advocates",
+  "url": "https://www.example-law.com/",
+  "telephone": "+91-11-5550-0100",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "12 Example Road",
+    "addressLocality": "New Delhi",
+    "postalCode": "110001",
+    "addressCountry": "IN"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:30",
+    "closes": "18:00"
+  }],
+  "areaServed": "Delhi",
+  "sameAs": [
+    "https://www.linkedin.com/company/example-law"
+  ]
+}
+&lt;/script&gt;</pre>
 
 <h2>Field by field</h2>
 
