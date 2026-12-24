@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your IDX feed putting listings on your website, or on somebody else&#x27;s?</title>
+<meta name="description" content="An IDX plugin can show homes in a frame, on a subdomain or on your own pages. A five-minute test for real estate websites, and the questions to ask a provider before you renew.">
+<link rel="canonical" href="https://vikashkrpal.github.io/guides/idx-listings-on-your-domain/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is your IDX feed putting listings on your website, or on somebody else&#x27;s?">
+<meta property="og:description" content="An IDX plugin can show homes in a frame, on a subdomain or on your own pages. A five-minute test for real estate websites, and the questions to ask a provider before you renew.">
+<meta property="og:image" content="https://vikashkrpal.github.io/guides/idx-listings-on-your-domain/idx-three-setups.png">
+<meta property="og:url" content="https://vikashkrpal.github.io/guides/idx-listings-on-your-domain/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vikash Kumar Pal">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is your IDX feed putting listings on your website, or on somebody else's?", "description": "An IDX plugin can show homes in a frame, on a subdomain or on your own pages. A five-minute test for real estate websites, and the questions to ask a provider before you renew.", "image": "https://vikashkrpal.github.io/guides/idx-listings-on-your-domain/idx-three-setups.png", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": "https://vikashkrpal.github.io/guides/idx-listings-on-your-domain/", "author": {"@type": "Person", "name": "Vikash Kumar Pal", "url": "https://vikashkumarpal.com/"}}</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid var(--line)}header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none}header.site nav a{margin-left:16px;color:var(--muted);text-decoration:none}header.site nav a:hover{color:var(--ink)}.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author p{margin:0 0 6px}.meta{color:var(--muted);font-size:.95rem}ul.guides{list-style:none;padding:0}ul.guides li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}ul.guides a{font-weight:600}</style>
+</head>
+<body>
+<main>
+<header class="site"><a class="brand" href="/">SEO Checklist and Notes</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></header>
+<h1>Is your IDX feed putting listings on your website, or on somebody else&#x27;s?</h1>
+<p class="lede">An IDX plugin can show homes in a frame, on a subdomain or on your own pages. A five-minute test for real estate websites, and the questions to ask a provider before you renew.</p>
+<p class="meta">By Vikash Kumar Pal · 2026-12-24</p>
+<p>An agency pays for an IDX subscription and the website fills up with homes. It looks like hundreds of new pages. A year later, someone asks why none of them appear in Google.</p>
+
+<p>Before anyone talks about keywords, find out where those homes actually live. A listing you can see on your site isn't always a page on your site. There are three common setups, and they leave you with very different amounts of control.</p>
+
+<p><img src="idx-three-setups.png" width="1400" alt="Table comparing three IDX setups, framed listings, listings on a subdomain and listings on the agency&#x27;s own pages, by where the page lives and what the agency can edit." style="max-width:100%;height:auto"></p>
+
+<div style="overflow-x:auto"><table><thead><tr><th>Setup</th><th>Where the listing page lives</th><th>What you can usually change</th></tr></thead><tbody><tr><td>Framed: a window onto the provider's site</td><td>The provider's address</td><td>The page around the frame, not the listing</td></tr><tr><td>Subdomain, such as search.youragency.com</td><td>An address with your name, run by the provider</td><td>Whatever the provider's settings allow</td></tr><tr><td>Own pages, such as youragency.com/homes/</td><td>Your website</td><td>Titles, text and links, within the feed's rules</td></tr></tbody></table></div>
+
+<h2>Test yours in five minutes</h2>
+
+<p><strong>Step one: click a home and read the address bar.</strong> If the address changes to something ending in your domain with a path after it, that points to the third setup. If it starts with a different word before your domain, it's the second. If it doesn't change at all as you move between homes, suspect the first.</p>
+
+<p><strong>Step two: look for a frame.</strong> Use the address of your search page here:</p>
+
+<pre style="white-space:pre">curl -s https://www.example-agency.com/home-search/ \
+  | grep -oiE '&lt;iframe[^&gt;]*src="[^"]*"'</pre>
+
+<p>If that prints an address on another company's domain, the homes are loaded from there. No output isn't final, since a script can add a frame after the page loads. In Chrome, right-click on a listing. A menu item about viewing the frame source tells you the same thing.</p>
+
+<p><strong>Step three: check that a listing has text of its own.</strong> Copy the address of one home and count a phrase from its description:</p>
+
+<pre style="white-space:pre">curl -s "https://www.example-agency.com/homes/12-sample-street/" \
+  | grep -c "south-facing garden"</pre>
+
+<p>Zero means the words aren't in the HTML the server sends. Google can run scripts, so they may still be seen, but it's a question worth putting to the provider.</p>
+
+<p><strong>Step four: ask Google.</strong> Search for <code>site:example-agency.com</code> and then for the subdomain on its own. Compare what turns up with the number of homes you have live.</p>
+
+<h2>What the answer means</h2>
+
+<p><strong>Framed.</strong> Treat the feed as a tool for visitors who have already arrived. Don't expect individual homes to bring new ones, and don't pay anyone to "optimise" them. Your own writing has to do that job.</p>
+
+<p><strong>Subdomain.</strong> The pages can appear in search, but the provider's template decides most of what they say. Verify the subdomain in Search Console as well, or you won't see its data in a property that only covers the main address.</p>
+
+<p><strong>Own pages.</strong> You have the most control and the most to look after. Every price range and sort order may create another address, and expired homes need a rule. Without one, a small agency can end up with thousands of pages that nobody chose to publish.</p>
+
+<p>None of these is wrong. A two-person team may be better served by a simple frame and eight good neighbourhood guides than by a feed it can't maintain.</p>
+
+<h2>Questions for the provider before you renew</h2>
+
+<ol><li>On which address does each listing page live, and can that be changed?</li><li>Can we edit the title pattern and add our own text to a listing?</li><li>Which filter and sort pages are kept out of search engines, and how?</li><li>What happens to a listing's address when the home sells?</li><li>Is there a sitemap for the listings, and who submits it?</li><li>If we leave, which addresses stop working?</li></ol>
+
+<p>Question six is the one people forget. If other sites have linked to your listings or saved searches, leaving can break those links overnight. With pages on your own domain, you can redirect them. With a frame or a provider's subdomain, you may have nothing to redirect from.</p>
+
+<p>Check your MLS or feed agreement too. Some have display rules about what you can alter, and those come before any SEO advice.</p>
+
+<h2>Where to spend the effort</h2>
+
+<p>Most listings carry the same description on many sites. What nobody else has is your knowledge of the streets, the buildings and the buyers. So link each listing to the guide for its area, and make the guide the page you work on.</p>
+
+<p>If you'd like someone to read the setup and plan the pages around it, that is my <a href="https://vikashkumarpal.com/industries/real-estate-seo-services/">listing feed and area page work for real estate websites</a>.</p>
+<div class="author"><img src="/vikash.jpg" alt="Vikash Kumar Pal" width="64" height="64"><div><p><strong>Written by <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a></strong></p><p class="meta">SEO consultant and strategist in New Delhi, India, and co-founder and CEO of improveFX. Working in SEO since 2019. <a href="/about/">More about the author</a></p></div></div>
+<footer><p>SEO Checklist and Notes by Vikash Kumar Pal · <a href="/guides/">All guides</a> · <a href="/about/">About</a> · Free to use, no sign-up, no tracking.</p></footer>
+</main>
+</body>
+</html>
