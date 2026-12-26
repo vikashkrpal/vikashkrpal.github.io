@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic fell. Which pages lost it? A short Python script for two Search Console exports</title>
+<meta name="description" content="Before anyone rewrites the whole site, find the few pages behind the drop. A small Python script that compares two Search Console exports and says how each page lost its clicks.">
+<link rel="canonical" href="https://vikashkrpal.github.io/guides/which-pages-lost-the-clicks/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Traffic fell. Which pages lost it? A short Python script for two Search Console exports">
+<meta property="og:description" content="Before anyone rewrites the whole site, find the few pages behind the drop. A small Python script that compares two Search Console exports and says how each page lost its clicks.">
+<meta property="og:image" content="https://vikashkrpal.github.io/guides/which-pages-lost-the-clicks/how-a-page-lost-clicks.png">
+<meta property="og:url" content="https://vikashkrpal.github.io/guides/which-pages-lost-the-clicks/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vikash Kumar Pal">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Traffic fell. Which pages lost it? A short Python script for two Search Console exports", "description": "Before anyone rewrites the whole site, find the few pages behind the drop. A small Python script that compares two Search Console exports and says how each page lost its clicks.", "image": "https://vikashkrpal.github.io/guides/which-pages-lost-the-clicks/how-a-page-lost-clicks.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://vikashkrpal.github.io/guides/which-pages-lost-the-clicks/", "author": {"@type": "Person", "name": "Vikash Kumar Pal", "url": "https://vikashkumarpal.com/"}}</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid var(--line)}header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none}header.site nav a{margin-left:16px;color:var(--muted);text-decoration:none}header.site nav a:hover{color:var(--ink)}.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author p{margin:0 0 6px}.meta{color:var(--muted);font-size:.95rem}ul.guides{list-style:none;padding:0}ul.guides li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}ul.guides a{font-weight:600}</style>
+</head>
+<body>
+<main>
+<header class="site"><a class="brand" href="/">SEO Checklist and Notes</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></header>
+<h1>Traffic fell. Which pages lost it? A short Python script for two Search Console exports</h1>
+<p class="lede">Before anyone rewrites the whole site, find the few pages behind the drop. A small Python script that compares two Search Console exports and says how each page lost its clicks.</p>
+<p class="meta">By Vikash Kumar Pal · 2026-12-26</p>
+<p>"Traffic is down 40%" sounds like something that happened to the whole website. Often it happened to three pages.</p>
+
+<p>That changes what you should pay for. Three pages can be looked at in a day. A whole site turns into a project with a kickoff meeting. So before you ask for quotes, find out which one you've got.</p>
+
+<p><img src="how-a-page-lost-clicks.png" width="1400" alt="Table of three ways a page can lose search clicks, gone from the report, a lower position, and the same position with fewer clicks, with what each suggests and the first thing to check." style="max-width:100%;height:auto"></p>
+
+<div style="overflow-x:auto"><table><thead><tr><th>How the page lost clicks</th><th>What it suggests</th><th>Check first</th></tr></thead><tbody><tr><td>Gone from the report</td><td>Removed, moved or blocked</td><td>Open the address, then inspect it in Search Console</td></tr><tr><td>Lower position</td><td>Others are now preferred, or the page changed</td><td>What was edited, and who ranks above it now</td></tr><tr><td>Same position, fewer clicks</td><td>Less demand, or a different results page</td><td>Impressions, then the results page itself</td></tr></tbody></table></div>
+
+<h2>Get two exports</h2>
+
+<p>In Search Console, open the Performance report for search results. Set the dates to a full period after the drop, for example 28 days. Go to the <strong>Pages</strong> tab and export as CSV. Then do the same for a matching period before the drop.</p>
+
+<p>Choose the earlier period with care. If your trade is seasonal, use the same weeks last year. Comparing December with October tells a garden centre nothing.</p>
+
+<p>Each download is a zip file. Take <code>Pages.csv</code> out of each one and name them <code>before.csv</code> and <code>after.csv</code>.</p>
+
+<h2>The script</h2>
+
+<p>Save this as <code>lost.py</code>. It needs Python 3 and nothing else.</p>
+
+<pre style="white-space:pre">import csv, sys
+
+def load(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.reader(f))[1:]
+    return {r[0]: (int(r[1].replace(",", "")), float(r[4])) for r in rows}
+
+before, after = load(sys.argv[1]), load(sys.argv[2])
+lost = []
+for page, (clicks, pos) in before.items():
+    now, now_pos = after.get(page, (0, None))
+    if now &gt;= clicks:
+        continue
+    if now_pos is None:
+        why = "gone from the report"
+    elif now_pos - pos &gt;= 3:
+        why = f"position {pos:.0f} to {now_pos:.0f}"
+    else:
+        why = "position held, fewer clicks"
+    lost.append((clicks - now, page, why))
+
+lost.sort(reverse=True)
+total, running = sum(x[0] for x in lost), 0
+for n, page, why in lost:
+    running += n
+    print(f"{n:&gt;6}  {running / total:&gt;4.0%}  {page}  ({why})")
+print(f"{total} clicks lost on {len(lost)} pages")</pre>
+
+<p>It lists every page that lost clicks, biggest loss first. The percentage is a running total, so you can see how few pages make up most of the damage. The words in brackets are a first guess at how it happened. I set the line at three positions; change the <code>3</code> if you like.</p>
+
+<h2>What it prints</h2>
+
+<p>I made up two exports for a heating company and ran it on them:</p>
+
+<pre style="white-space:pre">$ python3 lost.py before.csv after.csv
+   820   63%  https://example.com/boilers/combi/  (gone from the report)
+   330   89%  https://example.com/guides/boiler-pressure/  (position held, fewer clicks)
+   135   99%  https://example.com/radiators/  (position 5 to 11)
+     8  100%  https://example.com/service-plans/  (position held, fewer clicks)
+     2  100%  https://example.com/contact/  (position held, fewer clicks)
+1295 clicks lost on 5 pages</pre>
+
+<p>Two pages explain 89% of the loss, and they need different people.</p>
+
+<p><strong>The combi boiler page has vanished.</strong> Somebody deleted it, renamed it or blocked it. That's a question for whoever last touched the site, and it may take ten minutes to answer.</p>
+
+<p><strong>The pressure guide still ranks where it did.</strong> Rewriting it because "SEO is down" could do harm. Look at its impressions first. If they're steady, as they are in my example, people still see the result and choose something else. Search for it yourself and see what's on the page now.</p>
+
+<p><strong>The radiator page slipped.</strong> This one is the traditional SEO problem, and it's the smallest of the three.</p>
+
+<p>The last two lines are noise. Leave them alone.</p>
+
+<h2>Before you believe it</h2>
+
+<ul><li><strong>Exports stop at 1,000 rows.</strong> On a large site, a page can be missing from the second file because it fell below the cut. Check a "gone" page by filtering for it in the report.</li><li><strong>A moved page looks like a lost one.</strong> If the address changed, the old one is "gone" and the new one isn't listed as a gain. Look for it in <code>after.csv</code>.</li><li><strong>Position is an average.</strong> It mixes every search the page appears for, so treat it as a hint.</li><li><strong>The report itself can change.</strong> Google keeps a list of data anomalies. Check it for your dates before you blame the site.</li></ul>
+
+<h2>Then decide what to buy</h2>
+
+<p>If a handful of pages carry most of the loss and you can see why, you need a repair, and your own team might manage it.</p>
+
+<p>If the loss is spread thinly over hundreds of pages, the cause is probably shared: a template, a site-wide setting, a Google update. Google's guide to traffic drops says that when a site falls a long way for a wide range of terms, you should assess the whole site, not single pages. It also warns that some improvements take months to show. Be wary of anyone who quotes you two weeks.</p>
+
+<p>Send the output along when you ask for help. It saves the first few hours of <a href="https://vikashkumarpal.com/services/seo-recovery-services/">tracing a traffic drop back to the pages and the cause</a>, and you'll quickly see who reads it.</p>
+<div class="author"><img src="/vikash.jpg" alt="Vikash Kumar Pal" width="64" height="64"><div><p><strong>Written by <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a></strong></p><p class="meta">SEO consultant and strategist in New Delhi, India, and co-founder and CEO of improveFX. Working in SEO since 2019. <a href="/about/">More about the author</a></p></div></div>
+<footer><p>SEO Checklist and Notes by Vikash Kumar Pal · <a href="/guides/">All guides</a> · <a href="/about/">About</a> · Free to use, no sign-up, no tracking.</p></footer>
+</main>
+</body>
+</html>
