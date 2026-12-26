@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which page brought this client in? A small addition to a law firm&#x27;s contact form</title>
+<meta name="description" content="Partners see enquiries, not where they started. A hidden field that records the first page a visitor read, the code, and what law firms should keep out of analytics.">
+<link rel="canonical" href="https://vikashkrpal.github.io/guides/law-firm-form-first-page/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which page brought this client in? A small addition to a law firm&#x27;s contact form">
+<meta property="og:description" content="Partners see enquiries, not where they started. A hidden field that records the first page a visitor read, the code, and what law firms should keep out of analytics.">
+<meta property="og:image" content="https://vikashkrpal.github.io/guides/law-firm-form-first-page/enquiry-to-matter-sheet.png">
+<meta property="og:url" content="https://vikashkrpal.github.io/guides/law-firm-form-first-page/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vikash Kumar Pal">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Which page brought this client in? A small addition to a law firm's contact form", "description": "Partners see enquiries, not where they started. A hidden field that records the first page a visitor read, the code, and what law firms should keep out of analytics.", "image": "https://vikashkrpal.github.io/guides/law-firm-form-first-page/enquiry-to-matter-sheet.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://vikashkrpal.github.io/guides/law-firm-form-first-page/", "author": {"@type": "Person", "name": "Vikash Kumar Pal", "url": "https://vikashkumarpal.com/"}}</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #1d1f23;
+    background: #fdfdfc;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #e3e3e0; }
+  .byline { color: #55585e; font-size: 0.95rem; margin: 0 0 1.75rem; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { position: relative; padding: 0.35rem 0 0.35rem 1.9rem; }
+  ul.checks li::before {
+    content: ""; position: absolute; left: 0.1rem; top: 0.72rem;
+    width: 1rem; height: 1rem; border: 2px solid #8a8d93; border-radius: 3px;
+  }
+  a { color: #0b57d0; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .note { background: #f2f4f7; border-left: 4px solid #8a8d93; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  footer { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; color: #55585e; font-size: 0.9rem; border-top: 1px solid #e3e3e0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e3; background: #16171a; }
+    h2, footer { border-color: #33353a; }
+    .byline, footer { color: #a7aab0; }
+    a { color: #8ab4f8; }
+    .note { background: #202226; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    body { font-size: 1rem; }
+  }
+header.site{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid var(--line)}header.site a.brand{font-weight:700;color:var(--ink);text-decoration:none}header.site nav a{margin-left:16px;color:var(--muted);text-decoration:none}header.site nav a:hover{color:var(--ink)}.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author p{margin:0 0 6px}.meta{color:var(--muted);font-size:.95rem}ul.guides{list-style:none;padding:0}ul.guides li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}ul.guides a{font-weight:600}</style>
+</head>
+<body>
+<main>
+<header class="site"><a class="brand" href="/">SEO Checklist and Notes</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></header>
+<h1>Which page brought this client in? A small addition to a law firm&#x27;s contact form</h1>
+<p class="lede">Partners see enquiries, not where they started. A hidden field that records the first page a visitor read, the code, and what law firms should keep out of analytics.</p>
+<p class="meta">By Vikash Kumar Pal · 2026-12-26</p>
+<p>At the monthly meeting someone says the website is doing well: visits are up. A partner asks which of last month's new matters came from it. Silence.</p>
+
+<p>Search Console can't answer that. It reports clicks and the queries behind them, not people, and it stops at the moment somebody arrives. Your intake team knows who became a client but not which page they read first. The missing piece is one small fact, passed along with the enquiry.</p>
+
+<h2>What to record</h2>
+
+<p>When a visitor lands on your site, remember the path of the first page. When they fill in the contact form, send that path with it. Nothing else.</p>
+
+<p>First, add a hidden field to the form:</p>
+
+<pre style="white-space:pre">&lt;input type="hidden" name="first_page" value=""&gt;</pre>
+
+<p>Then add this script to every page:</p>
+
+<pre style="white-space:pre">(function () {
+  var KEY = 'firstPage';
+  try {
+    if (!sessionStorage.getItem(KEY)) {
+      sessionStorage.setItem(KEY, location.pathname);
+    }
+    document.querySelectorAll('input[name="first_page"]').forEach(function (field) {
+      field.value = sessionStorage.getItem(KEY);
+    });
+  } catch (e) { /* storage blocked: the form still works */ }
+})();</pre>
+
+<p>I tested it with a pretend visit to three pages. The field keeps the first one all the way to the form:</p>
+
+<pre style="white-space:pre">page /practice-areas/wills/ field /practice-areas/wills/
+page /attorneys/a-rao/ field /practice-areas/wills/
+page /contact/ field /practice-areas/wills/</pre>
+
+<p>Load the script after the form in the page, or the field won't exist yet when it runs. If your form is supplied by another company and sits in a frame, this won't reach inside it. Ask the supplier whether they can pass a page address through.</p>
+
+<h2>Join it to intake</h2>
+
+<p>The enquiry email now has a line that says where the visit began. Give your intake team a sheet with these columns. The rows here are made up.</p>
+
+<p><img src="enquiry-to-matter-sheet.png" width="1400" alt="Table showing five made-up law firm enquiries with the first page read, the practice area and whether the firm opened a matter." style="max-width:100%;height:auto"></p>
+
+<div style="overflow-x:auto"><table><thead><tr><th>First page read</th><th>Practice</th><th>Matter opened?</th><th>Reason if not</th></tr></thead><tbody><tr><td>/practice-areas/wills/</td><td>Estates</td><td>Yes</td><td></td></tr><tr><td>/guides/after-an-arrest/</td><td>Criminal defense</td><td>No</td><td>Outside our area</td></tr><tr><td>/attorneys/a-rao/</td><td>Estates</td><td>Yes</td><td></td></tr><tr><td>/guides/tenant-deposits/</td><td>None</td><td>No</td><td>We don't do this work</td></tr><tr><td>/practice-areas/wills/</td><td>Estates</td><td>No</td><td>Conflict</td></tr></tbody></table></div>
+
+<p>Five rows won't prove anything. After a quarter, patterns begin to show. In this example the tenant guide brings people the firm can't help, while the attorney's bio quietly brings one it can. A traffic report on its own would have praised the guide.</p>
+
+<p>The last column does the most work. "Outside our area" points to a page that needs to say where you practise. "We don't do this work" points to a page that needs a clearer opening, or doesn't need to exist.</p>
+
+<h2>What it can't tell you</h2>
+
+<p>Be honest about the gaps when you present it:</p>
+
+<ul><li><strong>It's one visit in one tab.</strong> Someone who read a guide in March and came back by typing your name in May will show the home page.</li><li><strong>It doesn't say Google.</strong> The first page may have been reached from an advert, an email or a referral. Your analytics tool can show how much search traffic each page gets.</li><li><strong>Phone calls are missing.</strong> Many clients of law firms call. Have whoever answers ask, "What were you reading when you decided to ring us?" and write the answer in the same sheet.</li></ul>
+
+<h2>Keep client details out of analytics</h2>
+
+<p>A law firm has to be more careful here than a shoe shop.</p>
+
+<p>The path of a page can be sensitive when it's tied to a name. "/practice-areas/domestic-violence/" beside somebody's email address is exactly that. So treat the field as part of the enquiry, with the same access and the same retention period. Ask the attorney responsible for confidentiality to approve it, and check whether your privacy notice or consent banner needs to mention it.</p>
+
+<p>Also look at what happens after the form is sent. If the thank-you page has the person's name or email in its address, your analytics tool collects it. Google's policy is that no personally identifiable information may be sent to Analytics, and it names page URLs as a common way this happens by accident. Submit a test enquiry and read the address bar.</p>
+
+<h2>Use it to decide what comes next</h2>
+
+<p>Once a quarter, sort the sheet by matters opened, not by enquiries. Improve the pages that already lead to signed clients. Fix or narrow the ones that bring the wrong people. Only then discuss new topics.</p>
+
+<p>It's a simple spreadsheet, and it changes the conversation with partners. That's the thinking behind <a href="https://vikashkumarpal.com/industries/legal-seo-services/">law firm SEO reported in consultations and matters</a>.</p>
+<div class="author"><img src="/vikash.jpg" alt="Vikash Kumar Pal" width="64" height="64"><div><p><strong>Written by <a href="https://vikashkumarpal.com/">Vikash Kumar Pal</a></strong></p><p class="meta">SEO consultant and strategist in New Delhi, India, and co-founder and CEO of improveFX. Working in SEO since 2019. <a href="/about/">More about the author</a></p></div></div>
+<footer><p>SEO Checklist and Notes by Vikash Kumar Pal · <a href="/guides/">All guides</a> · <a href="/about/">About</a> · Free to use, no sign-up, no tracking.</p></footer>
+</main>
+</body>
+</html>
